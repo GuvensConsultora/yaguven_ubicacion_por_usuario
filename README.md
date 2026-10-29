@@ -69,3 +69,13 @@ campo **Ubicación de stock por defecto**.
 ## Compatibilidad
 
 Odoo 19.0.
+
+## Columna «Desde» en el recibo de entrega (19.0.1.1.0)
+
+El recibo de entrega (`stock.report_deliveryslip`) muestra de qué sububicación sale cada
+producto. Validada la entrega, Odoo agrupa las líneas por producto antes de imprimir y en
+ese agrupamiento se pierde la ubicación; `stock.picking._yaguven_texto_desde(product)` la
+vuelve a armar desde `move_line_ids`. Nombre corto (`Galpón nuevo`); si salió de más de un
+lugar, `Los Franceses (1) · Galpón nuevo (1)`. Antes de validar muestra lo reservado.
+
+El Remito (AR) no se toca: es el documento para el cliente y la ubicación interna no le sirve.

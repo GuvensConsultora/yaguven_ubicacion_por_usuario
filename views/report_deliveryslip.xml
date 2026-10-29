@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Columna «Desde» en el recibo de entrega: de qué sububicación sale cada producto.
+
+        El recibo tiene dos tablas: la de movimientos (entrega sin validar, muestra lo
+        reservado) y la de líneas de operación (entrega validada, muestra lo que salió).
+        En la validada las filas las arman dos sub-plantillas —la agrupada por producto y
+        la de números de serie—, así que la celda se agrega en cada una y el encabezado
+        en la tabla. Las secciones de paquete y de kit usan colspan="99" y no se corren.
+    -->
+    <template id="report_delivery_document_desde" inherit_id="stock.report_delivery_document">
+        <xpath expr="//table[@name='stock_move_table']//th[@name='th_sm_product']" position="after">
+            <th name="th_sm_desde"><strong>Desde</strong></th>
+        </xpath>
+        <xpath expr="//table[@name='stock_move_table']/tbody/tr/td[1]" position="after">
+            <td name="td_sm_desde"><span t-out="o._yaguven_texto_desde(move.product_id)"/></td>
+        </xpath>
+        <xpath expr="//th[@name='th_sml_product']" position="after">
+            <th name="th_sml_desde">Desde</th>
+        </xpath>
+    </template>
+
+    <template id="stock_report_delivery_aggregated_move_lines_desde"
+              inherit_id="stock.stock_report_delivery_aggregated_move_lines">
+        <xpath expr="//tr/td[1]" position="after">
+            <td name="td_sml_desde"><span t-out="o._yaguven_texto_desde(aggregated_lines[line]['product'])"/></td>
+        </xpath>
+    </template>
+
+    <template id="stock_report_delivery_has_serial_move_line_desde"
+              inherit_id="stock.stock_report_delivery_has_serial_move_line">
+        <!-- (//td)[1] y no //td[1]: la celda del lote está dentro de un <t t-if> y
+             //td[1] también la tomaría por ser la primera de su padre. -->
+        <xpath expr="(//td)[1]" position="after">
+            <td name="td_sml_desde"><span t-out="move_line.location_id.name"/></td>
+        </xpath>
+    </template>
+
+</odoo>
